@@ -1,3 +1,9 @@
+# 2.6.16
+
+## Changed
+
+- README: the two notes under the UI-mode table now show on separate lines.
+
 # 2.6.15
 
 ## Changed
