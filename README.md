@@ -18,7 +18,8 @@ can read the text on the device. Results come back as JPG, PNG, PDF or TIFF.
 
 ## Features
 
-**Capture**
+### 📸 Capture
+
 - Live camera preview with a document frame you size yourself (`frameWidth`, `frameHeight`), and the
   capture is cropped to that frame.
 - Auto-capture: once the document is steady and lined up inside the frame, it takes the photo for you.
@@ -27,49 +28,54 @@ can read the text on the device. Results come back as JPG, PNG, PDF or TIFF.
   on iOS), which gives you its edge detection and perspective correction.
 - Haptic feedback while the user lines up the document.
 
-**Detection and guidance**
+### 🔍 Detection and guidance
+
 - Edge detection with ML Kit to find the document in the frame.
 - Live hints such as "Move closer" or "Move right" while the user aims.
 - The frame you see on screen maps to the full-resolution sensor image, so the crop doesn't cut off
   the edges.
 
-**Text extraction (OCR)**
+### 📝 Text extraction (OCR)
+
 - Set `enableExtractText: true` and the recognized text comes back with the result. It runs on the
   device, with no API key and no network call.
 - Latin-script text only. Arabic is not supported.
 
-**Output**
+### 📄 Output
+
 - JPG (default), PNG, PDF or TIFF, with adjustable JPG quality.
 - PDFs can have several pages (front and back) in A4 or Letter.
 
-**UI and styling**
+### 🎨 UI and styling
+
 - Six UI modes: `defaultMode`, `minimal`, `overlay`, `kiosk`, `textExtract` and `camScanner`.
 - Style classes for the frame, buttons, titles, progress bar and instructions.
 - Callbacks: `onDocumentSaved`, `onFrontCaptured`, `onBackCaptured`, `onRetake`, `onCameraError`.
 
-**Privacy**
+### 🔒 Privacy
+
 - Everything runs on the device and the package makes no network calls. Images are written to the
   app's temporary directory, and what happens to them after that is up to you.
 
-### What each UI mode shows
+### 📱 What each UI mode shows
 
 The `DocumentCameraUIMode` enum decides which parts of the UI are shown and how capture behaves:
 
 | Feature                      | default | minimal | overlay | kiosk | textExtract | camScanner |
 |------------------------------|---------|---------|---------|-------|-------------|------------|
-| Dark cutout overlay          | Yes     | No      | No      | Yes   | Yes         | Native     |
-| Frame border + corners       | Yes     | Yes*    | Yes     | Yes   | Yes         | Native     |
-| Bottom frame container       | Yes     | No      | Yes     | Yes   | Yes         | Native     |
-| Progress bar and dots        | Yes     | No      | No      | Yes   | Yes         | Native     |
-| Static instructions (top)    | Yes     | No      | No      | Yes   | Yes         | Native     |
-| Live alignment hints**       | Yes     | No      | Yes     | Yes   | Yes         | Native     |
-| Screen title / close button  | Yes     | No      | Yes     | Yes   | Yes         | Native     |
-| Camera switcher              | Yes     | Yes     | Yes     | No    | Yes         | Native     |
-| Capture button               | Yes     | Yes     | Yes     | No    | Yes         | Native     |
-| Save / Retake buttons        | Yes     | Yes     | Yes     | Yes   | Yes         | Native     |
-| Auto-capture                 | Yes     | No      | Yes     | Yes   | Yes         | Native     |
-| On-device OCR (by default)   | No      | No      | No      | No    | Yes         | No         |
-| Platform scanner UI          | No      | No      | No      | No    | No          | Yes        |
+| Dark cutout overlay          | ✅      | ❌       | ❌       | ✅    | ✅          | Native     |
+| Frame border + corners       | ✅      | ✅*     | ✅      | ✅    | ✅          | Native     |
+| Bottom frame container       | ✅      | ❌       | ✅      | ✅    | ✅          | Native     |
+| Progress bar and dots        | ✅      | ❌       | ❌       | ✅    | ✅          | Native     |
+| Static instructions (top)    | ✅      | ❌       | ❌       | ✅    | ✅          | Native     |
+| Live alignment hints**       | ✅      | ❌       | ✅      | ✅    | ✅          | Native     |
+| Screen title / close button  | ✅      | ❌       | ✅      | ✅    | ✅          | Native     |
+| Camera switcher              | ✅      | ✅      | ✅      | ❌     | ✅          | Native     |
+| Capture button               | ✅      | ✅      | ✅      | ❌     | ✅          | Native     |
+| Save / Retake buttons        | ✅      | ✅      | ✅      | ✅    | ✅          | Native     |
+| Auto-capture                 | ✅      | ❌       | ✅      | ✅    | ✅          | Native     |
+| On-device OCR (by default)   | ❌       | ❌       | ❌       | ❌     | ✅          | ❌          |
+| Platform scanner UI          | ❌       | ❌       | ❌       | ❌     | ❌           | ✅         |
 
 \* Minimal draws `CornerBox` corners instead of a full frame border.
 \** Hints change with the document's position, for example "Move closer" or "Move right".
@@ -624,7 +630,7 @@ are the possible error codes:
 
 ---
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
 **The camera doesn't start**
 - Check that the app has camera permission in the device settings.
@@ -660,11 +666,11 @@ For a bigger example with several document types, see
 
 Pull requests are welcome. For anything bigger than a small fix, open an issue first so we can talk it through.
 
-## Support
+## 🙌 Support
 
 Found a bug? Open an [issue](https://github.com/ahmedzein-dev/document_camera_frame/issues). Ideas and
 questions go in [Discussions](https://github.com/ahmedzein-dev/document_camera_frame/discussions). If
-the package saves you some time, a star on
+the package saves you some time, a ⭐ on
 [GitHub](https://github.com/ahmedzein-dev/document_camera_frame) or a like on
 [pub.dev](https://pub.dev/packages/document_camera_frame) helps others find it.
 
