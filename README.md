@@ -78,6 +78,7 @@ The `DocumentCameraUIMode` enum decides which parts of the UI are shown and how 
 | Platform scanner UI          | ❌       | ❌       | ❌       | ❌     | ❌           | ✅         |
 
 \* Minimal draws `CornerBox` corners instead of a full frame border.
+
 \** Hints change with the document's position, for example "Move closer" or "Move right".
 
 ## Installation
