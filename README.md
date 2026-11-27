@@ -4,11 +4,11 @@
 [![Pub Points](https://img.shields.io/pub/points/document_camera_frame)](https://pub.dev/packages/document_camera_frame/score)
 [![Likes](https://img.shields.io/pub/likes/document_camera_frame)](https://pub.dev/packages/document_camera_frame/score)
 
-`DocumentCameraFrame` — Scan, crop, and extract text from physical documents with a single Flutter widget. Edge detection, perspective correction, OCR, five distinct UI modes, and PDF/image export included.
+A Flutter widget for photographing documents such as ID cards, passports and receipts. It shows a
+camera frame, crops the photo to it, can capture automatically once the document is lined up, and
+can read the text on the device. Results come back as JPG, PNG, PDF or TIFF.
 
 ## Demo
-
-Here's a quick preview of `DocumentCameraFrame` in action:
 
 | Default Mode | Export Example |
 |:------------:|:--------------:|
@@ -18,67 +18,61 @@ Here's a quick preview of `DocumentCameraFrame` in action:
 
 ## Features
 
-### ⚡ Smart Capture Engine
-- 📸 **Live Camera Preview** with adjustable document frame
-- ✂️ **Custom Frame Dimensions** for precise cropping
-- 🎯 **Intelligent Auto-Capture** — Real-time analysis of image stability and document alignment triggers automatic capture
-- 🔄 **Dual-Sided Workflow** — Native support for multi-step scanning (e.g., ID Front → ID Back) with animated transitions or native flow
-- 📲 **Native Scanning Engine** — Delegate scanning to platform-native UIs (Google ML Kit on Android, VisionKit on iOS) for professional-grade edge detection and perspective correction
-- 📳 **Haptic Guidance** — Integrated vibration patterns to guide users without them needing to look at the screen
+**Capture**
+- Live camera preview with a document frame you size yourself (`frameWidth`, `frameHeight`), and the
+  capture is cropped to that frame.
+- Auto-capture: once the document is steady and lined up inside the frame, it takes the photo for you.
+- Front and back in one flow (an ID card, a driver's license), with an animated flip between sides.
+- `camScanner` mode hands the whole scan to the platform's own scanner (ML Kit on Android, VisionKit
+  on iOS), which gives you its edge detection and perspective correction.
+- Haptic feedback while the user lines up the document.
 
-### 🔎 Precision Computer Vision
-- 🎯 **ML Kit Edge Detection** — Sub-millisecond boundary detection for precise document isolation
-- 🖼️ **Perspective Correction** — Automatically transforms skewed or angled captures into flat, top-down professional documents
-- 🖼️ **Frame-to-Sensor Mapping** — Ensures high-resolution sensor output matches the UI overlay perfectly, preventing "cutoff" edges
-- 📢 **Live Guidance Engine** — Real-time alignment feedback (e.g., "Move closer", "Move right", "Centering...")
-- 🎨 **Multi-Object Filtering** — Smart logic to ignore background clutter and focus solely on the primary document
+**Detection and guidance**
+- Edge detection with ML Kit to find the document in the frame.
+- Live hints such as "Move closer" or "Move right" while the user aims.
+- The frame you see on screen maps to the full-resolution sensor image, so the crop doesn't cut off
+  the edges.
 
-### 🧠 On-Device Intelligence & OCR
-- 📝 **Privacy-First OCR** — Extract text from Latin-script documents 100% offline. No API keys, no latency, no data leaks
-- 🔒 **On-Device Processing** — Set `enableExtractText: true` to get extracted text in the save callback. *OCR is Latin-only (no Arabic).*
-- 💡 **Context-Aware Hints** — Dynamic UI prompts (e.g., "Move Closer", "Too Dark") to maximize first-time capture success
+**Text extraction (OCR)**
+- Set `enableExtractText: true` and the recognized text comes back with the result. It runs on the
+  device, with no API key and no network call.
+- Latin-script text only. Arabic is not supported.
 
-### 📄 Export & Output Formats
-- 📄 **Multiple Export Formats** — JPG (default), PNG, PDF, and TIFF with configurable quality
-- 📑 **PDF Generation** — Multi-page PDFs with A4 or Letter page sizes
-- 🗜️ **Quality Control** — Adjustable compression for optimal file size vs. quality balance
+**Output**
+- JPG (default), PNG, PDF or TIFF, with adjustable JPG quality.
+- PDFs can have several pages (front and back) in A4 or Letter.
 
-### 🎨 Customization & UI
-- 🎛️ **Fully Decoupled UI** — The detection engine is separated from the UI, allowing you to build completely custom overlays
-- 🎨 **Theming Engine** — Full control over frame colors, stroke thickness, button styles, and hint typography
-- 🕹️ **Pre-built UI Modes** — Choose from `default`, `minimal`, `overlay`, `kiosk`, `textExtract`, or `camScanner` for instant styling.
-- 🪝 **Easy Event Callbacks** — `onDocumentSaved`, `onFrontCaptured`, `onBackCaptured`, `onRetake`
+**UI and styling**
+- Six UI modes: `defaultMode`, `minimal`, `overlay`, `kiosk`, `textExtract` and `camScanner`.
+- Style classes for the frame, buttons, titles, progress bar and instructions.
+- Callbacks: `onDocumentSaved`, `onFrontCaptured`, `onBackCaptured`, `onRetake`, `onCameraError`.
 
-### 📱 UI Mode Visibility Matrix
+**Privacy**
+- Everything runs on the device and the package makes no network calls. Images are written to the
+  app's temporary directory, and what happens to them after that is up to you.
 
-The `DocumentCameraUIMode` enum controls the visibility of various elements and default behaviors:
+### What each UI mode shows
 
-| Feature                    | default | minimal | overlay | kiosk  | textExtract | camScanner |
-|----------------------------|---------|---------|---------|--------|-------------|------------|
-| Dark cutout overlay        | ✅      | ❌      | ❌      | ✅     | ✅           | ❌ (Native)|
-| Frame border + corners     | ✅      | ✅*     | ✅      | ✅     | ✅           | ❌ (Native)|
-| Bottom frame container     | ✅      | ❌      | ✅      | ✅     | ✅           | ❌ (Native)|
-| Progress bar & dots        | ✅      | ❌      | ❌      | ✅     | ✅           | ❌ (Native)|
-| Static instructions (Top)  | ✅      | ❌      | ❌      | ✅     | ✅           | ❌ (Native)|
-| Dynamic Alignment Hints**  | ✅      | ❌      | ✅      | ✅     | ✅           | ❌ (Native)|
-| Screen title / Close btn   | ✅      | ❌      | ✅      | ✅     | ✅           | ❌ (Native)|
-| Camera Switcher            | ✅      | ✅      | ✅      | ❌     | ✅           | ❌ (Native)|
-| Capture button (circle)    | ✅      | ✅      | ✅      | ❌     | ✅           | ❌ (Native)|
-| Action buttons (Save/Retake)| ✅      | ✅      | ✅      | ✅     | ✅           | ❌ (Native)|
-| Auto-capture trigger       | ✅      | ❌      | ✅      | ✅     | ✅           | ❌ (Native)|
-| On-device OCR (default)    | ❌      | ❌      | ❌      | ❌     | ✅           | ❌          |
-| Native Scanning UI         | ❌      | ❌      | ❌      | ❌     | ❌           | ✅          |
+The `DocumentCameraUIMode` enum decides which parts of the UI are shown and how capture behaves:
 
-\* Minimal uses `CornerBox` indicators instead of a full-screen frame border.
-\** Dynamic feedback based on document alignment (e.g., "Move closer", "Move right").
+| Feature                      | default | minimal | overlay | kiosk | textExtract | camScanner |
+|------------------------------|---------|---------|---------|-------|-------------|------------|
+| Dark cutout overlay          | Yes     | No      | No      | Yes   | Yes         | Native     |
+| Frame border + corners       | Yes     | Yes*    | Yes     | Yes   | Yes         | Native     |
+| Bottom frame container       | Yes     | No      | Yes     | Yes   | Yes         | Native     |
+| Progress bar and dots        | Yes     | No      | No      | Yes   | Yes         | Native     |
+| Static instructions (top)    | Yes     | No      | No      | Yes   | Yes         | Native     |
+| Live alignment hints**       | Yes     | No      | Yes     | Yes   | Yes         | Native     |
+| Screen title / close button  | Yes     | No      | Yes     | Yes   | Yes         | Native     |
+| Camera switcher              | Yes     | Yes     | Yes     | No    | Yes         | Native     |
+| Capture button               | Yes     | Yes     | Yes     | No    | Yes         | Native     |
+| Save / Retake buttons        | Yes     | Yes     | Yes     | Yes   | Yes         | Native     |
+| Auto-capture                 | Yes     | No      | Yes     | Yes   | Yes         | Native     |
+| On-device OCR (by default)   | No      | No      | No      | No    | Yes         | No         |
+| Platform scanner UI          | No      | No      | No      | No    | No          | Yes        |
 
-
-
-
-### 🔐 Security & Compliance
-- 🔒 **Offline-Only** — Designed for FinTech and HealthTech—zero external network calls
-- 🛡️ **No Data Retention** — Images stay in the app's sandbox; you control the lifecycle
-- 🔐 **Privacy-First Architecture** — All processing happens on-device
+\* Minimal draws `CornerBox` corners instead of a full frame border.
+\** Hints change with the document's position, for example "Move closer" or "Move right".
 
 ## Installation
 
@@ -201,9 +195,9 @@ DocumentCameraFrame(
 )
 ```
 
-### 📱 UI Modes
+### UI modes
 
-Easily switch between different UI layouts using the `uiMode` parameter:
+Pick a layout with the `uiMode` parameter:
 
 ```dart
 // Kiosk Mode (Auto-capture only, no capture button)
@@ -491,45 +485,45 @@ are the possible error codes:
 
 | Parameter                    | Type                     | Description                                                                        | Required   | Default Value              |
 |------------------------------|--------------------------|------------------------------------------------------------------------------------|------------|----------------------------|
-| `frameWidth`                 | `double`                 | Width of the document capture frame.                                               | ✅          | —                          |
-| `frameHeight`                | `double`                 | Height of the document capture frame.                                              | ✅          | —                          |
-| `outputFormat`               | `DocumentOutputFormat`   | Output format: jpg, png, pdf, or tiff.                                             | ❌          | `DocumentOutputFormat.jpg` |
-| `pdfPageSize`                | `PdfPageSize`            | PDF page size (a4 or letter) when outputFormat is PDF.                             | ❌          | `PdfPageSize.a4`           |
-| `imageQuality`               | `int`                    | Compression quality for JPG formats (1-100).                                       | ❌          | `90`                       |
-| `enableAutoCapture`          | `bool`                   | Enables automatic capture when a document is properly aligned in the frame.        | ❌          | `false`                    |
-| `requireBothSides`           | `bool`                   | Whether to require both sides (if false, can save with just front side).           | ❌          | `true`                     |
-| `showCloseButton`            | `bool`                   | Flag to control the visibility of the CloseButton (optional).                      | ❌          | `false`                    |
-| `cameraIndex`                | `int?`                   | Index to specify which camera to use (e.g., 0 for back, 1 for front) (optional).   | ❌          | `0` (back)                 |
-| `bottomFrameContainerChild`  | `Widget?`                | Custom content for the bottom container (optional).                                | ❌          | `null`                     |
-| `bottomHintText`             | `String?`                | Optional bottom hint text shown in the bottom container.                           | ❌          | `null`                     |
-| `sideInfoOverlay`            | `Widget?`                | Optional widget shown on the right (e.g. a check icon).                            | ❌          | `null`                     |
-| `showDetectionStatusText`    | `bool`                   | Show the (dynamic) live detection status text (e.g. "Move closer").                | ❌          | `true`                     |
-| `initialFlashMode`           | `FlashMode`              | Initial camera flash mode: auto, off, on, torch.                                   | ❌          | `FlashMode.auto`           |
-| `uiMode`                     | `DocumentCameraUIMode`   | Controls which UI elements are rendered (see UI Mode Visibility Matrix).           | ❌          | `defaultMode`              |
+| `frameWidth`                 | `double`                 | Width of the document capture frame.                                               | Yes        | —                          |
+| `frameHeight`                | `double`                 | Height of the document capture frame.                                              | Yes        | —                          |
+| `outputFormat`               | `DocumentOutputFormat`   | Output format: jpg, png, pdf, or tiff.                                             | No         | `DocumentOutputFormat.jpg` |
+| `pdfPageSize`                | `PdfPageSize`            | PDF page size (a4 or letter) when outputFormat is PDF.                             | No         | `PdfPageSize.a4`           |
+| `imageQuality`               | `int`                    | Compression quality for JPG formats (1-100).                                       | No         | `90`                       |
+| `enableAutoCapture`          | `bool`                   | Enables automatic capture when a document is properly aligned in the frame.        | No         | `false`                    |
+| `requireBothSides`           | `bool`                   | Whether to require both sides (if false, can save with just front side).           | No         | `true`                     |
+| `showCloseButton`            | `bool`                   | Flag to control the visibility of the CloseButton (optional).                      | No         | `false`                    |
+| `cameraIndex`                | `int?`                   | Index to specify which camera to use (e.g., 0 for back, 1 for front) (optional).   | No         | `0` (back)                 |
+| `bottomFrameContainerChild`  | `Widget?`                | Custom content for the bottom container (optional).                                | No         | `null`                     |
+| `bottomHintText`             | `String?`                | Optional bottom hint text shown in the bottom container.                           | No         | `null`                     |
+| `sideInfoOverlay`            | `Widget?`                | Optional widget shown on the right (e.g. a check icon).                            | No         | `null`                     |
+| `showDetectionStatusText`    | `bool`                   | Show the (dynamic) live detection status text (e.g. "Move closer").                | No         | `true`                     |
+| `initialFlashMode`           | `FlashMode`              | Initial camera flash mode: auto, off, on, torch.                                   | No         | `FlashMode.auto`           |
+| `uiMode`                     | `DocumentCameraUIMode`   | Controls which UI elements are rendered (see UI Mode Visibility Matrix).           | No         | `defaultMode`              |
 
 ### Styling Classes
 
 | Parameter            | Type                               | Description                                             | Required | Default Value                        |
 |----------------------|------------------------------------|---------------------------------------------------------|----------|--------------------------------------|
-| `animationStyle`     | `DocumentCameraAnimationStyle`     | Animation styling configuration for the camera widget.  | ❌        | `DocumentCameraAnimationStyle()`     |
-| `frameStyle`         | `DocumentCameraFrameStyle`         | Frame styling configuration for borders and appearance. | ❌        | `DocumentCameraFrameStyle()`         |
-| `buttonStyle`        | `DocumentCameraButtonStyle`        | Button styling configuration for all buttons.           | ❌        | `DocumentCameraButtonStyle()`        |
-| `titleStyle`         | `DocumentCameraTitleStyle`         | Title styling configuration for screen titles.          | ❌        | `DocumentCameraTitleStyle()`         |
-| `sideIndicatorStyle` | `DocumentCameraSideIndicatorStyle` | Side indicator styling configuration.                   | ❌        | `DocumentCameraSideIndicatorStyle()` |
-| `progressStyle`      | `DocumentCameraProgressStyle`      | Progress indicator styling configuration.               | ❌        | `DocumentCameraProgressStyle()`      |
-| `instructionStyle`   | `DocumentCameraInstructionStyle`   | Instruction text styling configuration.                 | ❌        | `DocumentCameraInstructionStyle()`   |
+| `animationStyle`     | `DocumentCameraAnimationStyle`     | Animation styling configuration for the camera widget.  | No       | `DocumentCameraAnimationStyle()`     |
+| `frameStyle`         | `DocumentCameraFrameStyle`         | Frame styling configuration for borders and appearance. | No       | `DocumentCameraFrameStyle()`         |
+| `buttonStyle`        | `DocumentCameraButtonStyle`        | Button styling configuration for all buttons.           | No       | `DocumentCameraButtonStyle()`        |
+| `titleStyle`         | `DocumentCameraTitleStyle`         | Title styling configuration for screen titles.          | No       | `DocumentCameraTitleStyle()`         |
+| `sideIndicatorStyle` | `DocumentCameraSideIndicatorStyle` | Side indicator styling configuration.                   | No       | `DocumentCameraSideIndicatorStyle()` |
+| `progressStyle`      | `DocumentCameraProgressStyle`      | Progress indicator styling configuration.               | No       | `DocumentCameraProgressStyle()`      |
+| `instructionStyle`   | `DocumentCameraInstructionStyle`   | Instruction text styling configuration.                 | No       | `DocumentCameraInstructionStyle()`   |
 
 ### Callbacks
 
 | Parameter           | Type                              | Description                                                                                                                        | Required | Default Value |
 |---------------------|-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------|----------|---------------|
-| `onFrontCaptured`   | `Function(String)?`               | Callback triggered when front side is captured.                                                                                    | ❌        | `null`        |
-| `onBackCaptured`    | `Function(String)?`               | Callback triggered when back side is captured.                                                                                     | ❌        | `null`        |
-| `onDocumentSaved`   | `Function(DocumentCaptureData)?`  | Callback when document is saved (one-sided e.g. passport, or both sides). Optional — use `await Navigator.push` to receive the result instead. | ❌        | `null`        |
-| `onBothSidesSaved`  | `Function(DocumentCaptureData)?`  | **Deprecated.** Use `onDocumentSaved` instead. Still supported for backward compatibility.                                                      | ❌        | `null`        |
-| `enableExtractText` | `bool`                            | When true, runs on-device OCR and sets `documentData.frontOcrText` / `backOcrText` before the callback.                                         | ❌        | `false`       |
-| `onRetake`          | `VoidCallback?`                   | Callback triggered when the "Retake" button is pressed.                                                                                         | ❌        | `null`        |
-| `onCameraError`     | `void Function(Object error)?`    | Callback triggered when a camera-related error occurs (e.g., initialization, streaming, or capture failure).                                    | ❌        | `null`        |
+| `onFrontCaptured`   | `Function(String)?`               | Callback triggered when front side is captured.                                                                                    | No       | `null`        |
+| `onBackCaptured`    | `Function(String)?`               | Callback triggered when back side is captured.                                                                                     | No       | `null`        |
+| `onDocumentSaved`   | `Function(DocumentCaptureData)?`  | Callback when document is saved (one-sided e.g. passport, or both sides). Optional — use `await Navigator.push` to receive the result instead. | No       | `null`        |
+| `onBothSidesSaved`  | `Function(DocumentCaptureData)?`  | **Deprecated.** Use `onDocumentSaved` instead. Still supported for backward compatibility.                                                      | No       | `null`        |
+| `enableExtractText` | `bool`                            | When true, runs on-device OCR and sets `documentData.frontOcrText` / `backOcrText` before the callback.                                         | No       | `false`       |
+| `onRetake`          | `VoidCallback?`                   | Callback triggered when the "Retake" button is pressed.                                                                                         | No       | `null`        |
+| `onCameraError`     | `void Function(Object error)?`    | Callback triggered when a camera-related error occurs (e.g., initialization, streaming, or capture failure).                                    | No       | `null`        |
 
 > **Navigation note:** `onDocumentSaved` is an optional side-channel for analytics or intermediate
 > processing. The package pops itself with the result automatically — use
@@ -556,7 +550,7 @@ are the possible error codes:
 | `innerCornerBorderRadius`      | `double`     | Radius of the inner corners of the frame.             | `8.0`                            |
 | `frameBorder`                  | `BoxBorder?` | Border for the displayed frame (optional).            | `null`                           |
 
-> **⚠️ Breaking change (v2.5.7):** `innerCornerBorderRadius` was previously misnamed
+> **Breaking change (v2.5.7):** `innerCornerBorderRadius` was previously misnamed
 > `innerCornerBroderRadius`. Update any references in your code if upgrading from v2.5.6 or earlier.
 
 ### DocumentCameraButtonStyle
@@ -630,53 +624,49 @@ are the possible error codes:
 
 ---
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
-### Common Issues
+**The camera doesn't start**
+- Check that the app has camera permission in the device settings.
+- On Android, `minSdk` must be at least 24 and `compileSdk` at least 36.
+- On iOS, make sure the camera usage description is in `Info.plist`.
 
-**Camera not initializing:**
-- ✅ Check camera permissions in device settings
-- ✅ Ensure `minSdk` is at least **24** and `compileSdk` is at least **36** (Android)
-- ✅ Verify camera permissions in **Info.plist** (iOS)
+**Android build fails with "compile against version 36"**
+- Set `compileSdk 36` in `android/app/build.gradle`.
+- Install Android 16 (API 36) from Android Studio's SDK Manager.
+- Run `flutter clean && flutter pub get`.
 
-**Android build fails with "compile against version 36" error:**
-- ✅ Set `compileSdk 36` in `android/app/build.gradle`
-- ✅ Install **Android 16 (API 36)** via Android Studio → SDK Manager
-- ✅ Run `flutter clean && flutter pub get` after updating
+**Other build errors**
+- Run `flutter clean && flutter pub get`.
+- Go through the platform setup above again.
+- On iOS, the deployment target in `ios/Podfile` has to be 15.5 or higher.
 
-**Build errors:**
-- 💡 Run `flutter clean && flutter pub get`
-- 💡 Confirm all platform-specific setup is complete
-- 💡 Ensure minimum iOS deployment target is 15.5 or higher in your ios/Podfile
+**Permission denied**
+- Show the user a clear message and point them to the settings page where they can turn the
+  permission back on. The error codes are listed in
+  [Handling camera access permissions](#handling-camera-access-permissions).
 
-**Permission denied errors:**
-- ⚠️ Handle permission errors gracefully in your app UI
-- ⚠️ Guide users to enable permissions in device settings
-
----
-
-### ⚙️ Performance Tips
-
-- 📱 The package automatically manages camera resources
-- 🗂️ Images are saved to the **temporary directory** by default
-- 🚫 Consider implementing proper **error handling** for production apps
+The package opens and releases the camera for you. Images go to the temporary directory, so copy
+them somewhere permanent if you need to keep them.
 
 ---
 
-## 📌 Full Example
+## Full example
 
-For a comprehensive example with multiple document types, see  
-[`example/main.dart`](https://github.com/ahmedzein-dev/document_camera_frame/blob/main/example/lib/main.dart).
+For a bigger example with several document types, see
+[`example/lib/main.dart`](https://github.com/ahmedzein-dev/document_camera_frame/blob/main/example/lib/main.dart).
 
 ## Contributing
 
-Contributions are welcome! If you find a bug or have a feature request, please open an issue or submit a pull request.
+Pull requests are welcome. For anything bigger than a small fix, open an issue first so we can talk it through.
 
-## 🙌 Support
+## Support
 
-- 🐛 **Bug reports:** Please open issues on [GitHub Issues](https://github.com/ahmedzein-dev/document_camera_frame/issues)
-- 💡 **Feature requests:** Share your ideas on [GitHub Discussions](https://github.com/ahmedzein-dev/document_camera_frame/discussions)
-- ⭐ **Enjoying this package?** Please give it a star on [GitHub](https://github.com/ahmedzein-dev/document_camera_frame) or like it on [pub.dev](https://pub.dev/packages/document_camera_frame)
+Found a bug? Open an [issue](https://github.com/ahmedzein-dev/document_camera_frame/issues). Ideas and
+questions go in [Discussions](https://github.com/ahmedzein-dev/document_camera_frame/discussions). If
+the package saves you some time, a star on
+[GitHub](https://github.com/ahmedzein-dev/document_camera_frame) or a like on
+[pub.dev](https://pub.dev/packages/document_camera_frame) helps others find it.
 
 ## License
 

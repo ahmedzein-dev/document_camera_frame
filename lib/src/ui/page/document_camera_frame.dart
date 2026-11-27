@@ -1,3 +1,6 @@
+// Kept on purpose: material_ui has its own Theme/Material types, so switching
+// now would break apps that still use package:flutter/material.dart.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../../../document_camera_frame.dart';
@@ -443,7 +446,9 @@ class _DocumentCameraFrameState extends State<DocumentCameraFrame>
                 sideIndicatorStyle: widget.sideIndicatorStyle,
                 progressStyle: widget.progressStyle,
                 progressAnimation: _progressAnimation,
-                showDetectionStatusText: widget.showDetectionStatusText && widget._effectiveShowDetectionText,
+                showDetectionStatusText:
+                    widget.showDetectionStatusText &&
+                    widget._effectiveShowDetectionText,
                 showSideIndicator: widget._effectiveShowSideIndicator,
                 showInstruction: widget._effectiveShowInstruction,
                 showScreenTitle: widget._effectiveShowScreenTitle,

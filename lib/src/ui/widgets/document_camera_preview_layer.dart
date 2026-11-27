@@ -1,7 +1,7 @@
 import 'dart:math' show max;
 
 import 'package:camera/camera.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import '../../core/enums.dart';
 
 import '../../logic/document_camera_logic.dart';

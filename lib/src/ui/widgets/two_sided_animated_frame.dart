@@ -1,6 +1,9 @@
 import 'package:document_camera_frame/document_camera_frame.dart';
 import 'package:document_camera_frame/src/core/context_extensions.dart';
 import 'package:document_camera_frame/src/ui/widgets/corner_box.dart';
+// Kept on purpose: material_ui has its own Theme/Material types, so switching
+// now would break apps that still use package:flutter/material.dart.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../../core/app_constants.dart';
 import 'animated_document_camera_frame_painter.dart';

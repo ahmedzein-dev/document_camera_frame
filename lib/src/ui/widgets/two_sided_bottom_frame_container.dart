@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:document_camera_frame/document_camera_frame.dart';
 import 'package:document_camera_frame/src/core/app_constants.dart';
 import 'package:document_camera_frame/src/core/context_extensions.dart';
+// Kept on purpose: material_ui has its own Theme/Material types, so switching
+// now would break apps that still use package:flutter/material.dart.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 class TwoSidedBottomFrameContainer extends StatelessWidget {
@@ -55,7 +58,9 @@ class TwoSidedBottomFrameContainer extends StatelessWidget {
                 valueListenable: currentSideNotifier,
                 builder: (context, side, _) {
                   final isFront = side == DocumentSide.front;
-                  final label = isFront ? (frontLabelText ?? 'Front') : (backLabelText ?? 'Back');
+                  final label = isFront
+                      ? (frontLabelText ?? 'Front')
+                      : (backLabelText ?? 'Back');
                   final icon = isFront
                       ? Icons.credit_card_outlined
                       : Icons.credit_card;
