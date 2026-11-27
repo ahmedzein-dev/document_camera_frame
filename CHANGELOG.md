@@ -1,3 +1,9 @@
+# 2.6.15
+
+## Changed
+
+- README: added a few icons back to the feature headings, the UI-mode table, Troubleshooting and Support.
+
 # 2.6.14
 
 ## Fixed
